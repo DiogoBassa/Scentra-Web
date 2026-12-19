@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Retorno OAuth — Perfumaria</title>
+  <title>Retorno OAuth — SCENTRA</title>
   <link rel="icon" type="image/png" href="../assets/logo.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -12,8 +12,8 @@
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="../">
-      <img src="../assets/logo.png" alt="Logo Perfumaria">
-      <span><strong>Perfumaria</strong><span>Retorno de autorização</span></span>
+      <img src="../assets/logo.png" alt="Logo SCENTRA">
+      <span><strong>SCENTRA</strong><span>Retorno de autorização</span></span>
     </a>
     <a class="btn secondary" href="../">Voltar ao site</a>
   </div>
@@ -22,11 +22,11 @@
   <div class="callback-card">
     <div class="logo-row">
       <img src="../assets/logo.png" alt="">
-      <div><strong>Perfumaria</strong><br><span class="small">Integração Mercado Livre</span></div>
+      <div><strong>SCENTRA</strong><br><span class="small">Integração Mercado Livre</span></div>
     </div>
     <h1 id="title">Retorno da autorização</h1>
     <div id="status" class="status info">Lendo o retorno do Mercado Livre...</div>
-    <p id="hint">O código de autorização é temporário e de uso único. Copie-o e cole no aplicativo Perfumaria para concluir a conexão. Não compartilhe o código.</p>
+    <p id="hint">O código de autorização é temporário e de uso único. Copie-o e cole no aplicativo SCENTRA para concluir a conexão. Não compartilhe o código.</p>
     <div id="codeArea" hidden>
       <label class="field" for="code">Código de autorização</label>
       <textarea id="code" readonly spellcheck="false"></textarea>
@@ -45,13 +45,13 @@
         <a class="btn secondary" href="../" style="color:#1f2933;border-color:#cbd5e1">Voltar ao site</a>
       </div>
     </div>
-    <p class="small" style="margin-top:24px">O Perfumaria não armazena neste site o código recebido. O processamento ocorre no navegador apenas para exibição e cópia; o aplicativo desktop faz a troca do código por tokens no seu computador e protege a sessão com DPAPI.</p>
+    <p class="small" style="margin-top:24px">O SCENTRA não armazena neste site o código recebido. O processamento ocorre no navegador apenas para exibição e cópia; o aplicativo desktop faz a troca do código por tokens no seu computador e protege a sessão com DPAPI.</p>
   </div>
 </main>
 <footer>
   <div class="wrap">
-    <div><strong style="color:#fff">Perfumaria</strong> — Central de Inteligência Comercial de Perfumaria</div>
-    <div><a href="../privacidade.html">Privacidade</a> · © 2026 Perfumaria</div>
+    <div><strong style="color:#fff">SCENTRA</strong> — Inteligência Comercial de Perfumaria</div>
+    <div><a href="../privacidade.html">Privacidade</a> · © 2026 SCENTRA</div>
   </div>
 </footer>
 <script>
@@ -93,7 +93,7 @@
     return;
   }
   if (!code) {
-    showError('Nenhum código de autorização foi encontrado no endereço de retorno. Inicie a conexão pelo aplicativo Perfumaria para gerar um novo retorno.');
+    showError('Nenhum código de autorização foi encontrado no endereço de retorno. Inicie a conexão pelo aplicativo SCENTRA para gerar um novo retorno.');
     return;
   }
 
@@ -103,9 +103,9 @@
   codeEl.value = code;
   stateEl.value = state || '(não informado)';
   codeArea.hidden = false;
-  appLink.href = 'perfumaria://oauth/callback?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state);
+  appLink.href = 'scentra://oauth/callback?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state);
   copyBtn.addEventListener('click', function () {
-    var done = function () { copyStatus.textContent = 'Código copiado. Cole no campo do aplicativo Perfumaria.'; };
+    var done = function () { copyStatus.textContent = 'Código copiado. Cole no campo do aplicativo SCENTRA.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(done, function () { codeEl.select(); document.execCommand('copy'); done(); });
     } else {
