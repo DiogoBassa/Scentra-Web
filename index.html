@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfumaria — Inteligência Comercial de Perfumaria</title>
+  <meta name="description" content="Aplicativo desktop de inteligência comercial para perfumaria: catálogo, comparador de preços, histórico, cobertura e formação de packs.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./">
+      <img src="assets/logo.png" alt="Logo Perfumaria">
+      <span><strong>Perfumaria</strong><span>Inteligência comercial de perfumaria</span></span>
+    </a>
+    <a class="link" href="#recursos">Recursos</a>
+    <a class="link" href="#como-funciona">Como funciona</a>
+    <a class="link" href="#seguranca">Segurança</a>
+    <a class="btn" href="#visao">Ver a solução</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Aplicativo desktop • Windows</div>
+      <h1>Central de Inteligência Comercial de <em>Perfumaria</em></h1>
+      <p class="lead">Compare preços entre fornecedores, acompanhe histórico e cobertura, descubra oportunidades e monte packs de compra com regras de orçamento e margem — em uma aplicação nativa que roda no seu computador.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#recursos">Conhecer os recursos</a>
+        <a class="btn secondary" href="oauth/callback.html">Área OAuth</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>9</b>fornecedores integrados</div>
+        <div><b>9.920</b>ofertas de catálogo</div>
+        <div><b>27</b>colunas no comparador</div>
+        <div><b>100%</b>processamento local</div>
+      </div>
+    </div>
+    <div class="shot-frame" id="visao">
+      <img src="assets/app-dashboard.png" alt="Tela do dashboard do aplicativo Perfumaria em execução">
+      <div class="shot-caption">Captura real da versão desktop — dashboard com indicadores da operação</div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#9a6b2f">Tudo em um só lugar</div>
+      <h2>Decisões de compra com preço, cobertura e contexto</h2>
+      <p>O Perfumaria organiza catálogos de distribuidores diferentes em uma base canônica e transforma os dados coletados em uma visão prática para compra e revenda.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Comparador entre fornecedores</h3>
+        <p>Busca por produto, marca ou chave canônica, filtro por loja, melhores preços, disponibilidade, margem de referência e exportação em CSV de 27 colunas.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Dashboard operacional</h3>
+        <p>Fornecedores habilitados e operacionais, ofertas publicadas e disponíveis, produtos multi-fornecedor, sessões expiradas, falhas, oportunidades e atualização.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Histórico de mudanças</h3>
+        <p>Registro de criação, alteração e remoção de ofertas, com preço, disponibilidade, estoque e campos alterados. Coletas sem mudanças não duplicam eventos.</p>
+      </article>
+      <article class="card">
+        <div class="num">04</div>
+        <h3>Montador de packs</h3>
+        <p>Estratégias por volume, diversificação, marcas prioritárias ou reposição. Respeita orçamento mínimo e máximo, pedido mínimo, múltiplos, estoque e concentração de capital.</p>
+      </article>
+      <article class="card">
+        <div class="num">05</div>
+        <h3>Matching conservador</h3>
+        <p>Separa EDP de EDT, volumes, tester de lacrado, kit de unidade e body splash de perfume. Pares ambíguos viram candidatos para revisão manual, sem mesclar automaticamente.</p>
+      </article>
+      <article class="card">
+        <div class="num">06</div>
+        <h3>Packs explicáveis</h3>
+        <p>Cada resultado mostra itens, quantidades, custos, subtotal, desconto, frete, restrições atendidas e pendências. Quando um pack é inviável, o motivo fica explícito.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#9a6b2f">Pipeline de dados</div>
+      <h2>Do catálogo bruto ao comparador publicável</h2>
+      <p>Cada rodada de coleta é validada antes de substituir o último snapshot válido. Se um fornecedor falhar, os demais continuam e o histórico anterior é preservado.</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <ul class="checklist">
+          <li>Coleta assíncrona em Rust com timeout, retentativas limitadas e classificação de erros.</li>
+          <li>Camada Bronze com páginas, itens brutos tipados, manifesto, hash SHA-256 e pasta da execução.</li>
+          <li>Validação de coleção vazia, preço válido, cobertura, duplicação anormal e canário.</li>
+          <li>Normalização de marca, volume, concentração e forma do produto.</li>
+          <li>SQLite normalizado com ofertas, chave canônica, histórico e candidatos de matching.</li>
+          <li>Publicação Gold em CSV, dashboard, relatórios e packs salvos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge">Rust</span> <span class="badge">WPF C#</span> <span class="badge">SQLite</span> <span class="badge">DPAPI</span>
+        <h3 style="margin-top:18px">Uma aplicação nativa, sem dependências pesadas</h3>
+        <p>O motor de regras e coleta roda em Rust. A interface desktop usa WPF com MVVM. Os dados ficam em um banco SQLite local, e credenciais e sessões são protegidas pelo DPAPI do usuário Windows. Não é necessário instalar Python, Node ou um servidor de banco de dados na máquina de destino.</p>
+        <div class="pipeline">
+          <div class="step"><b>Bronze</b><span>Evidência bruta por fornecedor e execução.</span></div>
+          <div class="step"><b>Silver</b><span>Produtos, ofertas, histórico e candidatos em SQLite.</span></div>
+          <div class="step"><b>Gold</b><span>Comparador CSV, indicadores e packs.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seguranca">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#9a6b2f">Confiança e controle</div>
+      <h2>Dados locais, decisões rastreáveis</h2>
+      <p>O proprietário mantém o controle do ambiente. Credenciais, sessões e a base de trabalho não são publicadas no site nem no repositório de código.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="badge gold">Segurança</span>
+        <h3>DPAPI no Windows</h3>
+        <p>Credenciais e tokens de sessão ficam cifrados no cofre do usuário Windows, fora do repositório e da distribuição. Nenhum segredo é exibido na interface ou nos logs.</p>
+      </article>
+      <article class="card">
+        <span class="badge gold">Confiabilidade</span>
+        <h3>Último snapshot válido</h3>
+        <p>Falhas de autenticação, bloqueios, schema inesperado ou cobertura insuficiente não substituem os dados anteriores. Cada execução gera relatório e eventos auditáveis.</p>
+      </article>
+      <article class="card">
+        <span class="badge gold">Privacidade</span>
+        <h3>Processamento local</h3>
+        <p>A interface e o motor executam na estação do operador. O site apresenta a solução e recebe o retorno do fluxo OAuth; a base comercial permanece no computador.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <h2>Inteligência de mercado para próximos passos</h2>
+        <p>A arquitetura já separa coleta, normalização, armazenamento e otimização. A evolução planejada inclui sinais de preço e demanda do Mercado Livre para enriquecer a formação de packs com margem líquida estimada e liquidez.</p>
+      </div>
+      <a class="btn" href="oauth/callback.html">Retorno OAuth seguro</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Perfumaria</strong> — Central de Inteligência Comercial de Perfumaria</div>
+    <div><a href="privacidade.html">Privacidade</a> · <a href="oauth/callback.html">OAuth</a> · © 2026 Perfumaria</div>
+  </div>
+</footer>
+</body>
+</html>

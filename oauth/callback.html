@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Retorno OAuth — Perfumaria</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="callback-body">
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../">
+      <img src="../assets/logo.png" alt="Logo Perfumaria">
+      <span><strong>Perfumaria</strong><span>Retorno de autorização</span></span>
+    </a>
+    <a class="btn secondary" href="../">Voltar ao site</a>
+  </div>
+</header>
+<main class="callback-main">
+  <div class="callback-card">
+    <div class="logo-row">
+      <img src="../assets/logo.png" alt="">
+      <div><strong>Perfumaria</strong><br><span class="small">Integração Mercado Livre</span></div>
+    </div>
+    <h1 id="title">Retorno da autorização</h1>
+    <div id="status" class="status info">Lendo o retorno do Mercado Livre...</div>
+    <p id="hint">O código de autorização é temporário e de uso único. Copie-o e cole no aplicativo Perfumaria para concluir a conexão. Não compartilhe o código.</p>
+    <div id="codeArea" hidden>
+      <label class="field" for="code">Código de autorização</label>
+      <textarea id="code" readonly spellcheck="false"></textarea>
+      <label class="field" for="state">Estado da sessão</label>
+      <input id="state" class="code" readonly>
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button">Copiar código</button>
+        <a class="btn secondary" id="appLink" href="#" style="color:#1f2933;border-color:#cbd5e1">Abrir no aplicativo</a>
+        <a class="btn secondary" href="../" style="color:#1f2933;border-color:#cbd5e1">Voltar ao site</a>
+      </div>
+      <div id="copyStatus" class="small" style="margin-top:12px"></div>
+    </div>
+    <div id="errorArea" hidden>
+      <p id="errorText"></p>
+      <div class="actions">
+        <a class="btn secondary" href="../" style="color:#1f2933;border-color:#cbd5e1">Voltar ao site</a>
+      </div>
+    </div>
+    <p class="small" style="margin-top:24px">O Perfumaria não armazena neste site o código recebido. O processamento ocorre no navegador apenas para exibição e cópia; o aplicativo desktop faz a troca do código por tokens no seu computador e protege a sessão com DPAPI.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">Perfumaria</strong> — Central de Inteligência Comercial de Perfumaria</div>
+    <div><a href="../privacidade.html">Privacidade</a> · © 2026 Perfumaria</div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var statusEl = document.getElementById('status');
+  var titleEl = document.getElementById('title');
+  var codeArea = document.getElementById('codeArea');
+  var errorArea = document.getElementById('errorArea');
+  var errorText = document.getElementById('errorText');
+  var codeEl = document.getElementById('code');
+  var stateEl = document.getElementById('state');
+  var hintEl = document.getElementById('hint');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyStatus = document.getElementById('copyStatus');
+  var appLink = document.getElementById('appLink');
+
+  function showError(message) {
+    statusEl.className = 'status error';
+    statusEl.textContent = 'Não foi possível concluir o retorno.';
+    titleEl.textContent = 'Autorização não concluída';
+    hintEl.hidden = true;
+    errorArea.hidden = false;
+    errorText.textContent = message;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  if (!params.toString() && window.location.hash) {
+    params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  }
+  var error = params.get('error');
+  var errorDescription = params.get('error_description');
+  var code = params.get('code') || '';
+  var state = params.get('state') || '';
+
+  if (error) {
+    showError('O Mercado Livre retornou: ' + error + (errorDescription ? ' — ' + errorDescription : '') + '.');
+    try { history.replaceState({}, document.title, window.location.pathname); } catch (e) {}
+    return;
+  }
+  if (!code) {
+    showError('Nenhum código de autorização foi encontrado no endereço de retorno. Inicie a conexão pelo aplicativo Perfumaria para gerar um novo retorno.');
+    return;
+  }
+
+  titleEl.textContent = 'Autorização recebida';
+  statusEl.className = 'status ok';
+  statusEl.textContent = 'O Mercado Livre retornou um código de autorização. Ele ainda precisa ser trocado por tokens pelo aplicativo.';
+  codeEl.value = code;
+  stateEl.value = state || '(não informado)';
+  codeArea.hidden = false;
+  appLink.href = 'perfumaria://oauth/callback?code=' + encodeURIComponent(code) + '&state=' + encodeURIComponent(state);
+  copyBtn.addEventListener('click', function () {
+    var done = function () { copyStatus.textContent = 'Código copiado. Cole no campo do aplicativo Perfumaria.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () { codeEl.select(); document.execCommand('copy'); done(); });
+    } else {
+      codeEl.select();
+      try { document.execCommand('copy'); done(); } catch (e2) { copyStatus.textContent = 'Selecione o código acima e copie manualmente.'; }
+    }
+  });
+  try { history.replaceState({}, document.title, window.location.pathname); } catch (e3) {}
+})();
+</script>
+</body>
+</html>
