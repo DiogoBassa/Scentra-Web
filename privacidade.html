@@ -1,40 +1,60 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
   <title>Privacidade — SCENTRA</title>
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="description" content="Política de privacidade do SCENTRA: dados locais, proteção de credenciais e fluxo OAuth.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="./">
-      <img src="assets/logo.png" alt="Logo SCENTRA">
-      <span><strong>SCENTRA</strong><span>Inteligência comercial de perfumaria</span></span>
+    <a class="brand" href="./" aria-label="SCENTRA — início">
+      <img src="assets/logo.png" width="46" height="46" alt="">
+      <span class="brand-copy">
+        <strong>SCENTRA</strong>
+        <span class="brand-tagline">Inteligência comercial de perfumaria</span>
+      </span>
     </a>
     <a class="btn secondary" href="./">Voltar ao site</a>
   </div>
 </header>
-<section>
-  <div class="wrap" style="max-width:860px">
-    <div class="eyebrow" style="color:#9a6b2f">Privacidade e proteção de dados</div>
-    <h1 style="font-size:34px;margin:0 0 14px">Como o SCENTRA trata dados</h1>
-    <div class="card" style="line-height:1.75">
-      <p><strong>Escopo.</strong> O SCENTRA é um aplicativo desktop para Windows utilizado para inteligência comercial de perfumaria: catálogo, comparação de preços, histórico e formação de packs de compra. Este site é institucional e não hospeda a base comercial do aplicativo.</p>
-      <p><strong>Dados de mercado.</strong> O aplicativo coleta dados de catálogos e anúncios de fornecedores e do Mercado Livre quando essa integração estiver habilitada e autorizada pelo operador. Os dados ficam armazenados localmente em SQLite na estação de trabalho do responsável.</p>
-      <p><strong>Credenciais e OAuth.</strong> Senhas, cookies, códigos de autorização e tokens nunca são gravados no repositório nem neste site. No fluxo OAuth do Mercado Livre, o código retornado é exibido apenas no navegador para cópia ou redirecionamento ao aplicativo; a troca por tokens ocorre no próprio aplicativo e os tokens são protegidos pelo DPAPI do usuário Windows. O site não mantém banco de dados, cookies de sessão próprios nem registro do código recebido.</p>
-      <p><strong>Compartilhamento.</strong> O SCENTRA não vende nem compartilha dados comerciais ou credenciais com terceiros. A comunicação com serviços externos ocorre apenas para autenticação e consulta às APIs necessárias à funcionalidade solicitada pelo operador.</p>
-      <p><strong>Contato.</strong> O aplicativo é operado pelo proprietário da conta no GitHub <a href="https://github.com/DiogoBassa" style="color:#7a5220">DiogoBassa</a>. Solicitações sobre dados e acesso devem ser feitas diretamente ao responsável pela operação.</p>
-      <p class="small">Última atualização: 19 de dezembro de 2026.</p>
+<main id="conteudo">
+  <section>
+    <div class="wrap" style="max-width:880px">
+      <div class="eyebrow">Privacidade e proteção de dados</div>
+      <h1 class="legal-title">Como o SCENTRA trata dados</h1>
+      <div class="card legal-card">
+        <p><strong>Escopo.</strong> O SCENTRA é um aplicativo desktop para Windows utilizado para inteligência comercial de perfumaria: catálogo, comparação de preços, histórico e formação de packs de compra. Este site é institucional e não hospeda a base comercial do aplicativo.</p>
+        <p><strong>Dados de mercado.</strong> O aplicativo coleta dados de catálogos e anúncios de fornecedores e do Mercado Livre quando essa integração estiver habilitada e autorizada pelo operador. Os dados ficam armazenados localmente em SQLite na estação de trabalho do responsável.</p>
+        <p><strong>Credenciais e OAuth.</strong> Senhas, cookies, códigos de autorização e tokens nunca são gravados no repositório nem neste site. No fluxo OAuth do Mercado Livre, o código retornado é exibido apenas no navegador para cópia ou redirecionamento ao aplicativo; a troca por tokens ocorre no próprio aplicativo e os tokens são protegidos pelo DPAPI do usuário Windows. O site não mantém banco de dados, cookies de sessão próprios nem registro do código recebido.</p>
+        <p><strong>Compartilhamento.</strong> O SCENTRA não vende nem compartilha dados comerciais ou credenciais com terceiros. A comunicação com serviços externos ocorre apenas para autenticação e consulta às APIs necessárias à funcionalidade solicitada pelo operador.</p>
+        <p><strong>Contato.</strong> O aplicativo é operado pelo proprietário da conta no GitHub <a class="text-link" href="https://github.com/DiogoBassa">DiogoBassa</a>. Solicitações sobre dados e acesso devem ser feitas diretamente ao responsável pela operação.</p>
+        <p class="small">Última atualização: 19 de dezembro de 2026.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 <footer>
-  <div class="wrap">
-    <div><strong style="color:#fff">SCENTRA</strong> — Inteligência Comercial de Perfumaria</div>
-    <div><a href="./">Início</a> · <a href="oauth/callback.html">OAuth</a> · © 2026 SCENTRA</div>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.png" width="36" height="36" alt="">
+      <div>
+        <strong>SCENTRA</strong>
+        <span>Inteligência comercial de perfumaria</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="./">Início</a>
+      <a href="oauth/callback.html">OAuth</a>
+      <span>© 2026 SCENTRA</span>
+    </div>
   </div>
 </footer>
 </body>

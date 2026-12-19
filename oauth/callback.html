@@ -1,27 +1,34 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
   <meta name="robots" content="noindex,nofollow">
   <title>Retorno OAuth — SCENTRA</title>
-  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+  <link rel="preload" href="../assets/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="callback-body">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="../">
-      <img src="../assets/logo.png" alt="Logo SCENTRA">
-      <span><strong>SCENTRA</strong><span>Retorno de autorização</span></span>
+    <a class="brand" href="../" aria-label="SCENTRA — início">
+      <img src="../assets/logo.png" width="46" height="46" alt="">
+      <span class="brand-copy">
+        <strong>SCENTRA</strong>
+        <span class="brand-tagline">Retorno de autorização</span>
+      </span>
     </a>
     <a class="btn secondary" href="../">Voltar ao site</a>
   </div>
 </header>
-<main class="callback-main">
+<main class="callback-main" id="conteudo">
   <div class="callback-card">
     <div class="logo-row">
-      <img src="../assets/logo.png" alt="">
+      <img src="../assets/logo.png" width="54" height="54" alt="">
       <div><strong>SCENTRA</strong><br><span class="small">Integração Mercado Livre</span></div>
     </div>
     <h1 id="title">Retorno da autorização</h1>
@@ -34,24 +41,34 @@
       <input id="state" class="code" readonly>
       <div class="actions">
         <button class="btn" id="copyBtn" type="button">Copiar código</button>
-        <a class="btn secondary" id="appLink" href="#" style="color:#1f2933;border-color:#cbd5e1">Abrir no aplicativo</a>
-        <a class="btn secondary" href="../" style="color:#1f2933;border-color:#cbd5e1">Voltar ao site</a>
+        <a class="btn secondary on-light" id="appLink" href="#">Abrir no aplicativo</a>
+        <a class="btn secondary on-light" href="../">Voltar ao site</a>
       </div>
       <div id="copyStatus" class="small" style="margin-top:12px"></div>
     </div>
     <div id="errorArea" hidden>
       <p id="errorText"></p>
       <div class="actions">
-        <a class="btn secondary" href="../" style="color:#1f2933;border-color:#cbd5e1">Voltar ao site</a>
+        <a class="btn secondary on-light" href="../">Voltar ao site</a>
       </div>
     </div>
     <p class="small" style="margin-top:24px">O SCENTRA não armazena neste site o código recebido. O processamento ocorre no navegador apenas para exibição e cópia; o aplicativo desktop faz a troca do código por tokens no seu computador e protege a sessão com DPAPI.</p>
   </div>
 </main>
 <footer>
-  <div class="wrap">
-    <div><strong style="color:#fff">SCENTRA</strong> — Inteligência Comercial de Perfumaria</div>
-    <div><a href="../privacidade.html">Privacidade</a> · © 2026 SCENTRA</div>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/logo.png" width="36" height="36" alt="">
+      <div>
+        <strong>SCENTRA</strong>
+        <span>Inteligência comercial de perfumaria</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../">Início</a>
+      <a href="../privacidade.html">Privacidade</a>
+      <span>© 2026 SCENTRA</span>
+    </div>
   </div>
 </footer>
 <script>

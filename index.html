@@ -1,47 +1,52 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
   <title>SCENTRA — Inteligência Comercial de Perfumaria</title>
   <meta name="description" content="Aplicativo desktop de inteligência comercial para perfumaria: catálogo, comparador de preços, histórico, cobertura e formação de packs.">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="./">
-      <img src="assets/logo.png" alt="Logo SCENTRA">
-      <span><strong>SCENTRA</strong><span>Inteligência comercial de perfumaria</span></span>
+    <a class="brand" href="./" aria-label="SCENTRA — início">
+      <img src="assets/logo.png" width="46" height="46" alt="">
+      <span class="brand-copy">
+        <strong>SCENTRA</strong>
+        <span class="brand-tagline">Inteligência comercial de perfumaria</span>
+      </span>
     </a>
-    <a class="link" href="#recursos">Recursos</a>
-    <a class="link" href="#como-funciona">Como funciona</a>
-    <a class="link" href="#seguranca">Segurança</a>
-    <a class="btn" href="#visao">Ver a solução</a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a class="link" href="#recursos">Recursos</a>
+      <a class="link" href="#como-funciona">Como funciona</a>
+      <a class="link" href="#seguranca">Segurança</a>
+    </nav>
+    <a class="btn nav-cta" href="#recursos">Ver a solução</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Aplicativo desktop • Windows</div>
-      <h1><em>SCENTRA</em> — Inteligência comercial de perfumaria</h1>
-      <p class="lead">Compare preços entre fornecedores, acompanhe histórico e cobertura, descubra oportunidades e monte packs de compra com regras de orçamento e margem — em uma aplicação nativa que roda no seu computador.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#recursos">Conhecer os recursos</a>
-        <a class="btn secondary" href="oauth/callback.html">Área OAuth</a>
-      </div>
-      <div class="hero-meta">
-        <div><b>9</b>fornecedores integrados</div>
-        <div><b>9.920</b>ofertas de catálogo</div>
-        <div><b>27</b>colunas no comparador</div>
-        <div><b>100%</b>processamento local</div>
-      </div>
+<main id="conteudo">
+<section class="hero" id="inicio">
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="assets/logo-completo.svg" width="752" height="300" alt="SCENTRA — Inteligência comercial de perfumaria">
+    <p class="eyebrow hero-eyebrow">Aplicativo desktop · Windows</p>
+    <h1>Inteligência comercial que transforma <em>catálogo</em> em decisão.</h1>
+    <p class="lead">Compare preços entre fornecedores, acompanhe histórico e cobertura, descubra oportunidades e monte packs de compra com regras de orçamento e margem — em uma aplicação nativa que roda no seu computador.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#recursos">Conhecer os recursos</a>
+      <a class="btn secondary" href="oauth/callback.html">Área OAuth</a>
     </div>
-    <div class="shot-frame" id="visao">
-      <img src="assets/app-dashboard.png" alt="Tela do dashboard do aplicativo SCENTRA em execução">
-      <div class="shot-caption">Captura real da versão desktop — dashboard com indicadores da operação</div>
+    <div class="hero-meta" aria-label="Indicadores da solução">
+      <div><b>9</b><span>fornecedores integrados</span></div>
+      <div><b>9.920</b><span>ofertas de catálogo</span></div>
+      <div><b>27</b><span>colunas no comparador</span></div>
+      <div><b>100%</b><span>processamento local</span></div>
     </div>
   </div>
 </section>
@@ -49,7 +54,7 @@
 <section id="recursos">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" style="color:#9a6b2f">Tudo em um só lugar</div>
+      <div class="eyebrow">Tudo em um só lugar</div>
       <h2>Decisões de compra com preço, cobertura e contexto</h2>
       <p>O SCENTRA organiza catálogos de distribuidores diferentes em uma base canônica e transforma os dados coletados em uma visão prática para compra e revenda.</p>
     </div>
@@ -91,7 +96,7 @@
 <section class="alt" id="como-funciona">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" style="color:#9a6b2f">Pipeline de dados</div>
+      <div class="eyebrow">Pipeline de dados</div>
       <h2>Do catálogo bruto ao comparador publicável</h2>
       <p>Cada rodada de coleta é validada antes de substituir o último snapshot válido. Se um fornecedor falhar, os demais continuam e o histórico anterior é preservado.</p>
     </div>
@@ -106,9 +111,14 @@
           <li>Publicação Gold em CSV, dashboard, relatórios e packs salvos.</li>
         </ul>
       </div>
-      <div class="card">
-        <span class="badge">Rust</span> <span class="badge">WPF C#</span> <span class="badge">SQLite</span> <span class="badge">DPAPI</span>
-        <h3 style="margin-top:18px">Uma aplicação nativa, sem dependências pesadas</h3>
+      <div class="card stack-card">
+        <div class="badges">
+          <span class="badge">Rust</span>
+          <span class="badge">WPF C#</span>
+          <span class="badge">SQLite</span>
+          <span class="badge">DPAPI</span>
+        </div>
+        <h3>Uma aplicação nativa, sem dependências pesadas</h3>
         <p>O motor de regras e coleta roda em Rust. A interface desktop usa WPF com MVVM. Os dados ficam em um banco SQLite local, e credenciais e sessões são protegidas pelo DPAPI do usuário Windows. Não é necessário instalar Python, Node ou um servidor de banco de dados na máquina de destino.</p>
         <div class="pipeline">
           <div class="step"><b>Bronze</b><span>Evidência bruta por fornecedor e execução.</span></div>
@@ -123,7 +133,7 @@
 <section id="seguranca">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow" style="color:#9a6b2f">Confiança e controle</div>
+      <div class="eyebrow">Confiança e controle</div>
       <h2>Dados locais, decisões rastreáveis</h2>
       <p>O proprietário mantém o controle do ambiente. Credenciais, sessões e a base de trabalho não são publicadas no site nem no repositório de código.</p>
     </div>
@@ -151,6 +161,7 @@
   <div class="wrap">
     <div class="callout">
       <div>
+        <div class="eyebrow callout-eyebrow">Próximo horizonte</div>
         <h2>Inteligência de mercado para próximos passos</h2>
         <p>A arquitetura já separa coleta, normalização, armazenamento e otimização. A evolução planejada inclui sinais de preço e demanda do Mercado Livre para enriquecer a formação de packs com margem líquida estimada e liquidez.</p>
       </div>
@@ -158,11 +169,22 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <div><strong style="color:#fff">SCENTRA</strong> — Inteligência Comercial de Perfumaria</div>
-    <div><a href="privacidade.html">Privacidade</a> · <a href="oauth/callback.html">OAuth</a> · © 2026 SCENTRA</div>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.png" width="36" height="36" alt="">
+      <div>
+        <strong>SCENTRA</strong>
+        <span>Inteligência comercial de perfumaria</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="privacidade.html">Privacidade</a>
+      <a href="oauth/callback.html">OAuth</a>
+      <span>© 2026 SCENTRA</span>
+    </div>
   </div>
 </footer>
 </body>
